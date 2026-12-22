@@ -1,0 +1,16 @@
+{
+  "classes": [
+    "app_or_account",
+    "food_quality",
+    "late_delivery",
+    "payment_failure",
+    "refund_status",
+    "wrong_or_missing_item"
+  ],
+  "chosen_classifier": "mlp",
+  "tfidf_macro_f1": 0.9500499548438923,
+  "mlp_macro_f1": 0.9722206785835573,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "epochs": 120
+}
