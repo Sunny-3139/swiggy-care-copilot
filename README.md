@@ -65,7 +65,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 ## Repository layout
 
 ```text
-swiggy-care-copilot/
+Capstone Project/
 ├── README.md
 ├── requirements.txt
 ├── app.py                          # Part F FastAPI application
