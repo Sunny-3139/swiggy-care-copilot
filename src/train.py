@@ -99,7 +99,7 @@ def _cm_md(tn: int, fp: int, fn: int, tp: int) -> str:
         index=["Actual 0 (No Refund)", "Actual 1 (Refund)"],
         columns=["Predicted 0 (No Refund)", "Predicted 1 (Refund)"],
     )
-    return _df_to_md_table(df, index_name="Actual \\ Predicted")
+    return _df_to_md_table(df, index_name="Actual / Predicted")
 
 
 def _fit_and_eval_cv(

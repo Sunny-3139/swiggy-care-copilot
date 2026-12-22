@@ -42,7 +42,7 @@ Split `orders_model.csv` (`4000` orders, `41` encoded numeric features including
 
 `StandardScaler` fitted on training data only inside a scikit-learn `Pipeline`:
 
-| Actual \ Predicted | Predicted 0 (No Refund) | Predicted 1 (Refund) |
+| Actual / Predicted | Predicted 0 (No Refund) | Predicted 1 (Refund) |
 | --- | --- | --- |
 | Actual 0 (No Refund) | 713 | 2 |
 | Actual 1 (Refund) | 67 | 18 |
