@@ -12,7 +12,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Health check
 - **Endpoint**: `GET /health`
-- **HTTP Status**: `200` | **Latency**: `3.02 ms`
+- **HTTP Status**: `200` | **Latency**: `5.22 ms`
 
 **Request**:
 *(no request body)*
@@ -31,7 +31,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 1 (ORD000001-style)
 - **Endpoint**: `POST /predict-risk`
-- **HTTP Status**: `200` | **Latency**: `59.59 ms`
+- **HTTP Status**: `200` | **Latency**: `70.86 ms`
 
 **Request**:
 ```json
@@ -72,7 +72,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 2 (ORD000266, very late)
 - **Endpoint**: `POST /predict-risk`
-- **HTTP Status**: `200` | **Latency**: `49.12 ms`
+- **HTTP Status**: `200` | **Latency**: `47.75 ms`
 
 **Request**:
 ```json
@@ -113,7 +113,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Invalid request (negative value + bad weather)
 - **Endpoint**: `POST /predict-risk`
-- **HTTP Status**: `422` | **Latency**: `4.56 ms`
+- **HTTP Status**: `422` | **Latency**: `4.28 ms`
 
 **Request**:
 ```json
@@ -179,7 +179,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 1 (late delivery)
 - **Endpoint**: `POST /triage`
-- **HTTP Status**: `200` | **Latency**: `12936.00 ms`
+- **HTTP Status**: `200` | **Latency**: `15466.12 ms`
 
 **Request**:
 ```json
@@ -198,7 +198,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 2 (payment failure)
 - **Endpoint**: `POST /triage`
-- **HTTP Status**: `200` | **Latency**: `23.85 ms`
+- **HTTP Status**: `200` | **Latency**: `23.80 ms`
 
 **Request**:
 ```json
@@ -217,7 +217,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Invalid request (blank ticket text)
 - **Endpoint**: `POST /triage`
-- **HTTP Status**: `422` | **Latency**: `3.33 ms`
+- **HTTP Status**: `422` | **Latency**: `3.97 ms`
 
 **Request**:
 ```json
@@ -238,7 +238,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 1 (order ORD000266 compensation)
 - **Endpoint**: `POST /ask`
-- **HTTP Status**: `200` | **Latency**: `130.18 ms`
+- **HTTP Status**: `200` | **Latency**: `84.55 ms`
 
 **Request**:
 ```json
@@ -303,7 +303,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Valid request 2 (policy question in same session)
 - **Endpoint**: `POST /ask`
-- **HTTP Status**: `200` | **Latency**: `93.89 ms`
+- **HTTP Status**: `200` | **Latency**: `75.21 ms`
 
 **Request**:
 ```json
@@ -360,7 +360,7 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 ### Invalid request (blank message)
 - **Endpoint**: `POST /ask`
-- **HTTP Status**: `422` | **Latency**: `5.80 ms`
+- **HTTP Status**: `422` | **Latency**: `1.85 ms`
 
 **Request**:
 ```json
@@ -382,10 +382,10 @@ uvicorn app:app --host 127.0.0.1 --port 8019
 
 | Mode | Orders Processed | Total Time (ms) | Per-Order Time (ms) |
 | --- | --- | --- | --- |
-| Real-time (`predict_one` x 100 avg) | 100 | 3745.05 | 37.4505 |
-| Batch (`predict_batch` over full CSV) | 4000 | 98.3700 | 0.0246 |
+| Real-time (`predict_one` x 100 avg) | 100 | 2869.67 | 28.6967 |
+| Batch (`predict_batch` over full CSV) | 4000 | 74.8300 | 0.0187 |
 
-- **Batch per-order speedup**: **`1522.8x` faster** per order than repeated single-row `predict_one` calls, because feature encoding, segment lookup, and model scoring are vectorized once instead of paying per-call pandas DataFrame construction overhead.
+- **Batch per-order speedup**: **`1533.9x` faster** per order than repeated single-row `predict_one` calls, because feature encoding, segment lookup, and model scoring are vectorized once instead of paying per-call pandas DataFrame construction overhead.
 - **Exact agreement verification (20 orders)**:
   - Max absolute difference **in memory** (`predict_batch` vs `predict_one`): **`0.00e+00`** (required `< 1e-9`).
   - Max absolute difference **after CSV write/reload**: **`8.33e-17`** (required `< 1e-6`).
